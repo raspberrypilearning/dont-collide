@@ -1,22 +1,34 @@
 ---
 title: لا تصطدم!
 hero_image: images/banner.png
-description: قم ببناء لعبة عداء لا نهاية لها حيث يجب على شخصيتك تجنب الاصطدام بالعقبات
+description:
+  - Build an endless runner game where your character must avoid colliding
+  - with obstacles
+meta_title: Python coding projects for kids and teens | Don't collide!
+meta_description: Learn Python with the Raspberry Pi Foundation's coding projects for kids and teens. Build a scrolling runner game in Python and avoid obstacles.
 version: 4
-listed: true
+listed: false
 copyedit: true
-last_tested: '2021-10-06'
+last_tested: "2021-10-06"
 steps:
-  - title: المقدمة
-  - title: عيّن الموضوع
-  - title: اصنع عقبات
+  - 
+    title: What you will make
+  - 
+    title: Set the scene
+  - 
+    title: Create an obstacle
     completion:
       - engaged
-  - title: كشف الاصطدام
-  - title: اسرع!
+  - 
+    title: Random obstacles
+  - 
+    title: Lots of obstacles
+  - 
+    title: Collisions
     completion:
       - internal
-  - title: انعكاس
+  - 
+    title: Quick quiz
     knowledge_quiz:
       path: quiz1
       version: 1
@@ -24,5 +36,6 @@ steps:
       passing_score: 3
     completion:
       - external
-  - title: قم بتطوير مشروعك
-  - title: مشاركة
+  - 
+    title: Challenge
+    challenge: true

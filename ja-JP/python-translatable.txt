@@ -1,69 +1,17 @@
-speed
+safe
 
-score
+draw_player
 
 draw_obstacles
 
-You reached speed
+obstacle_x
 
-ob_x
+obstacle_y
 
-ob_y
+screen_size
 
-skiing
+player_on
 
-crashed
-
-player_y
-
-collide
-
-safe
-
-level
-
-collide2
-
-collide3
-
-collide4
-
-safe_player
-
-crashed_player
-
-player_x
-
-car
+score
 
 lives
-
-invulnerability
-
-display_score
-
-🎉🎉あなたが勝ちます！ 🎉🎉
-
-display_lives
-
-rocket
-
-rock
-
-random_seed
-
-player
-
-obstacle
-
-素晴らしい飛行です!
-
-よくできました!
-
-どんどん行きましょう!
-
-でも気をつけてください!
-
-がんばりましょう!
-
-基地に向かいましょう!

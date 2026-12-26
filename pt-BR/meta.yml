@@ -7,20 +7,28 @@ description:
 meta_title: Projetos de codificação Python para crianças e adolescentes | Não colida!
 meta_description: Aprenda Python com os projetos de codificação da Raspberry Pi Foundation para crianças e adolescentes. Crie um jogo de corrida com rolagem em Python e evite obstáculos.
 version: 4
-listed: true
+listed: false
 copyedit: true
 last_tested: "2021-10-06"
 steps:
-  - title: Você vai fazer
-  - title: Defina o tema
-  - title: Crie obstáculos
+  - 
+    title: What you will make
+  - 
+    title: Set the scene
+  - 
+    title: Create an obstacle
     completion:
       - engaged
-  - title: Detecção de colisão
-  - title: Acelere!
+  - 
+    title: Random obstacles
+  - 
+    title: Lots of obstacles
+  - 
+    title: Collisions
     completion:
       - internal
-  - title: Teste rápido
+  - 
+    title: Quick quiz
     knowledge_quiz:
       path: quiz1
       version: 1
@@ -28,5 +36,6 @@ steps:
       passing_score: 3
     completion:
       - external
-  - title: Melhore o seu projeto
-  - title: Compartilhar
+  - 
+    title: Challenge
+    challenge: true

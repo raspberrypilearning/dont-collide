@@ -101,7 +101,7 @@ def affichage_vies():
 def setup():
     # Configure ton animation ici
     size(400, 400)
-    global fusee, rocher, random_seed
+    global rocher, fusee, random_seed
     
     text_size(40)
     text_align(CENTER, TOP)  # position près du centre, en haut
@@ -120,7 +120,7 @@ def draw():
         fill(255)
         image_mode(CENTER)
         dessine_obstacles()
-        dessine_joueur()
+        dessine_joueur() 
         affichage_score()
         affichage_vies()
   

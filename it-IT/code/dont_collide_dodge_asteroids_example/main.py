@@ -95,7 +95,7 @@ def mostra_vite():
     text('Vite', width * 0.05, 10, 30, 20)
     
     for i in range(vite):
-        image(rocket, width * 0.05 + i * 25, 40, 20, 20)
+        
   
 
 def setup():

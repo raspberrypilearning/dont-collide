@@ -1,69 +1,17 @@
-speed
+safe
 
-score
+draw_player
 
 draw_obstacles
 
-You reached speed
+obstacle_x
 
-ob_x
+obstacle_y
 
-ob_y
+screen_size
 
-skiing
+player_on
 
-crashed
-
-player_y
-
-collide
-
-safe
-
-level
-
-collide2
-
-collide3
-
-collide4
-
-safe_player
-
-crashed_player
-
-player_x
-
-car
+score
 
 lives
-
-invulnerability
-
-display_score
-
-🎉🎉 You win! 🎉🎉
-
-display_lives
-
-rocket
-
-rock
-
-random_seed
-
-player
-
-obstacle
-
-Great flying!
-
-Doing well!
-
-Keep going!
-
-But be careful!
-
-Push harder!
-
-Head for base!

@@ -1,38 +1,17 @@
-
-
-disegna_giocatore
-
-giocatore_y
-
-giocatore
+sicuro
 
 disegna_giocatore
-
-mouse_x
-
-
-
-
-
-
-
-larghezza
-
-altezza
 
 disegnare_ostacoli
 
-ob_x
+obstacle_x
 
-ob_y
+obstacle_y
 
-ostacolo
+screen_size
 
-collisione
-
-livello
+player_on
 
 punteggio
 
-messaggio
-
+lives

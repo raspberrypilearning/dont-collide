@@ -1,0 +1,17 @@
+a_salvo
+
+draw_player
+
+dibujar_obstaculos
+
+obstacle_x
+
+obstacle_y
+
+screen_size
+
+player_on
+
+puntaje
+
+lives

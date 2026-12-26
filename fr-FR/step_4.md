@@ -9,18 +9,12 @@ Utilise l'opérateur modulo (%) pour diviser la position y par la taille de l'é
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 13
+language: python line_numbers: true line_number_start: 13
 line_highlights: 16
 ---
- 
-def dessine_obstacles():
-    obstacle_x = 200
-    obstacle_y = 200 + frame_count
-    obstacle_y = obstacle_y % taille_ecran
-    text('🌵', obstacle_x, obstacle_y) 
-  
+
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 + frame_count obstacle_y = obstacle_y % screen_size text('🌵', obstacle_x, obstacle_y)
+
 --- /code ---
 
 --- /task ---
@@ -37,17 +31,12 @@ Ajoute une ligne de code pour un **seed** aléatoire. Un seed te permet de gén�
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 12
+language: python line_numbers: true line_number_start: 12
 line_highlights: 14
 ---
- 
-# La fonction de dessin d'obstacles se trouve ici
-def dessine_obstacles():
-    seed(1234)
-    obstacle_x = 200
-    obstacle_y = 200 + frame_count
+
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = 200 obstacle_y = 200 + frame_count
 
 --- /code ---
 
@@ -59,17 +48,12 @@ Mets à jour le code afin que les coordonnées x, y de l’obstacle soient gén�
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 12
+language: python line_numbers: true line_number_start: 12
 line_highlights: 15-16
 ---
- 
-# La fonction de dessin d'obstacles se trouve ici
-def dessine_obstacles():
-    seed(1234)
-    obstacle_x = randint(0, taille_ecran)
-    obstacle_y = randint(0, taille_ecran) + frame_count
+
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = randint(0, screen_size) obstacle_y = randint(0, screen_size) + frame_count
 
 --- /code ---
 

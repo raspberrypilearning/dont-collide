@@ -7,20 +7,28 @@ description:
 meta_title: Progetti di programmazione Python per bambini e ragazzi | Non scontrarti!
 meta_description: Impara Python con i progetti di programmazione della Raspberry Pi Foundation per bambini e ragazzi. Costruisci un gioco per far scorrere il tuo corridore in Python ed evitare gli ostacoli.
 version: 4
-listed: true
+listed: false
 copyedit: true
 last_tested: "2021-10-06"
 steps:
-  - title: Quello che farai
-  - title: Prepara la scena
-  - title: Crea gli ostacoli
+  - 
+    title: What you will make
+  - 
+    title: Set the scene
+  - 
+    title: Create an obstacle
     completion:
       - engaged
-  - title: Rilevamento delle collisioni
-  - title: Accelera!
+  - 
+    title: Random obstacles
+  - 
+    title: Lots of obstacles
+  - 
+    title: Collisions
     completion:
       - internal
-  - title: Quiz veloce
+  - 
+    title: Quick quiz
     knowledge_quiz:
       path: quiz1
       version: 1
@@ -28,5 +36,6 @@ steps:
       passing_score: 3
     completion:
       - external
-  - title: Migliora il tuo progetto
-  - title: Condividi
+  - 
+    title: Challenge
+    challenge: true

@@ -1,6 +1,6 @@
 --- question ---
 ---
-legend: Cwestiwn 3 o 3
+legend: Question 3 of 3
 ---
 
 Rydych chi wedi gwneud gêm rydych chi'n falch iawn ohoni, ac wedi'i rhannu. Mae chwaraewr wedi'i hadolygu ac wedi rhannu rhywfaint o adborth ystyriol gyda rhai newidiadau byddai'n hoffi eu gweld.
