@@ -1,6 +1,6 @@
 --- question ---
 ---
-legend: Domanda 2 di 3
+legend: Question 2 of 3
 ---
 
 In questo progetto hai usato la generazione procedurale — il computer crea e posiziona parti del tuo mondo per te. Anche se farlo fa risparmiare molto tempo, soprattutto se stai creando livelli molto grandi, può creare alcuni problemi. A quali di questi problemi dovresti prestare attenzione quando testi la tua generazione procedurale?

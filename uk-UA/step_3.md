@@ -1,52 +1,64 @@
-## Створення перешкод
+## Create an obstacle
 
 <div style="display: flex; flex-wrap: wrap">
 <div style="flex-basis: 200px; flex-grow: 1; margin-right: 15px;">
-Створи перешкоди, яких потрібно буде уникати, щоб гра не закінчилася.
+Create the obstacles that you will have to avoid to keep playing the game.
 </div>
 <div>
 
-![Приклад проєкту Кіт на лижах з перешкодами із дерев](images/obstacles.png){:width="300px"}
+![Example skiing project with tree obstacles](images/obstacles.png){:width="300px"}
 
 </div>
 </div>
 
-### Почни з однієї перешкоди
-
-Ти можеш створити перешкоди тим самим способом, як і свого персонажа. Які перешкоди підходять до твоєї теми?
-
-Ти будеш використовувати цикл `for`, щоб зробити багато копій, тому тобі потрібно зробити або обрати лише одну перешкоду.
-
 --- task ---
 
-Визнач функцію `draw_obstacles()`:
+Define a `draw_obstacles` function to draw a cactus emoji 🌵.
 
 --- code ---
 ---
-language: python
-filename: main.py - draw_obstacles()
+language: python line_numbers: true line_number_start: 12
+line_highlights: 13-14
 ---
 
-def draw_obstacles():
-   ob_x = width/2
-   ob_y = height/2
-   text('🌵', ob_x, ob_y) #Заміни на свою перешкоду
+# Draw obstacles function goes here
+def draw_obstacles(): text('🌵', 200, 200)
 
 --- /code ---
 
-Додай в `draw()` код для виклику `draw_obstacles()` на кожному кадрі.
+Call the `draw_obstacles` function so that the cactus is drawn on the screen.
 
 --- code ---
 ---
-language: python
-filename: main.py - draw()
+language: python line_numbers: true line_number_start: 22
+line_highlights: 27
 ---
 
-def draw():
-    safe = color(200, 100, 0) #Додай колір, відповідно до твоєї теми
-    background(safe)  
-    draw_obstacles() #Перед малюванням персонажа
-    draw_player()
+def draw():   
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe) draw_obstacles() draw_player()
+
+--- /code ---
+
+--- /task ---
+
+
+--- task ---
+
+**Test:** Run your code and you should see a cactus as well as your player.
+
+--- /task ---
+
+--- task ---
+
+Add two variables to keep track of the obstacle's x and y coordinates. Update the code to draw the emoji so that it uses these variables.
+
+--- code ---
+---
+language: python line_numbers: true line_number_start: 13
+line_highlights: 14-16
+---
+
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 text('🌵', obstacle_x, obstacle_y)
 
 --- /code ---
 
@@ -54,284 +66,22 @@ def draw():
 
 --- task ---
 
-**Обирай:** Як буде виглядати твоя перешкода? Перешкодою може бути:
-+ Зображення, які наведені у стартовому проєкті
-+ Емодзі 🌵 або текст
-+ Малюнок, виконаний за допомогою декількох фігур
-
---- collapse ---
----
-title: Використання стартового зображення
----
-
-Натисни на значок **manage images**.
-
-![Піктограма у верхньому правому куті області коду.](images/manage-images.png)
-
-Зображення, включені в стартовий проєкт, будуть відображені в списку `Image library`.
-
-![Бібліотека зображень Image library зі списком включених зображень.](images/starter-images.png)
-
-Запиши назву зображення, яке ти хочеш використати.
-
-Завантаж зображення у функцію `setup()`.
+Now, add `frame_count` to the obstacle's y (vertical) position.
 
 --- code ---
 ---
-language: python
-filename: main.py - setup()
+language: python line_numbers: true line_number_start: 13
+line_highlights: 15
 ---
 
-def setup():
-    size(400, 400)
-    player = load_image('skiing.png') #Завантаж своє зображення
-    obstacle = load_image('rocket.png') #Завантаж своє зображення
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 + frame_count text('🌵', obstacle_x, obstacle_y)
 
 --- /code ---
-
-Зроби виклик `image()` та встанови її, як глобальну, у функції `draw_obstacles()`.
-
---- code ---
----
-language: python
-filename: main.py - draw_obstacles()
----
-
-def draw_obstacles():
-   ob_x = width/2
-   ob_y = height/2
-   
-   global obstacle
-   
-   image(obstacle, ob_x, ob_y, 30, 30) #Зміни розмір відповідно до твоєї теми
-
---- /code ---
-
---- /collapse ---
-
---- collapse ---
----
-title: Використання символів емодзі
----
-
-Ти можеш використовувати символи емодзі у функції p5 `text()`, щоб зобразити перешкоди.
-
-Ось приклад:
-
---- code ---
----
-language: python
-filename: main.py - setup()
----
-
-def setup():
-  size(400, 400)
-  text_size(40) #Керування розміром емодзі 
-  text_align(CENTER, TOP) #Розташування навколо центру
-
---- /code ---
-
---- code ---
----
-language: python
-filename: main.py - draw_obstacles()
----
-
-def draw_obstacles():
-  ob_x = width/2
-  ob_y = height/2
-  text('🌵', ob_x, ob_y)
-
---- /code ---
-
---- /collapse ---
-
-[[[processing-python-text]]]
-
-[[[generic-theory-simple-colours]]]
-
-[[[processing-python-ellipse]]]
-
-[[[processing-python-rect]]]
-
-[[[processing-python-triangle]]]
-
-[[[processing-tint]]]
-
-[[[processing-stroke]]]
-
-**Порада:** Ти можеш використати декілька простих фігур в одній функції, щоб створити більш складну перешкоду.
-
---- collapse ---
----
-title: Малювання перешкоди за допомогою декількох фігур
----
-
-![опис](images/tree_obstacle.png)
-
---- code ---
----
-language: python
-filename: main.py - draw_obstacles()
----
-
-def draw_obstacles():
-    ob_x = width/2
-    ob_y = height/2
-    #Малювання ялинки
-    no_stroke()
-    fill(0,255,0) #Зелений для хвої
-    triangle(ob_x + 20, ob_y + 20, ob_x + 10, ob_y + 40, ob_x + 30, ob_y + 40)
-    triangle(ob_x + 20, ob_y + 30, ob_x + 5, ob_y + 55, ob_x + 35, ob_y + 55)
-    triangle(ob_x + 20, ob_y + 40, ob_x + 0, ob_y + 70, ob_x + 40, ob_y + 70)
-    fill(150,100,100) # Коричневий для стовбура
-    rect(ob_x + 15, ob_y + 70, 10, 10)
-
---- /code ---
-
---- /collapse ---
-
---- /task ---
-
-### Зроби так, щоб перешкода рухалась
-
---- task ---
-
-Тепер, додай код для позиції перешкоди по осі `y` на кожному кадрі, та зроби так, щоб вона оберталася при досягненні дна, щоб створити ефект ще однієї перешкоди.
-
-Змінна p5 `frame_count` починає підрахунок кадрів при натисканні кнопки запуску.
-
-`ob_y %= height` встановлює позицію `y`, як залишок від ділення на `height`. Якщо `height` буде '400', це перетворить `401` у `1`. Тобто, коли перешкода зникне з нижньої частини екрана, вона знову з'явиться у верхній.
-
---- code ---
----
-language: python
-filename: main.py - draw_obstacles()
----
-
-def draw_obstacles():
-   ob_x = width/2
-   ob_y = height/2 + frame_count #Збільшення кожного кадру
-   ob_y %= height #Обернутися навколо
-   text('🌵', ob_x, ob_y) #Заміни на свою перешкоду
-
---- /code ---
-
---- /task ---
-
-### Більше перешкод
-
-Ти можеш зробити багато копій своєї перешкоди для різних стартових позицій, але це занадто довго та складно. Скористаємося коротким шляхом.
-
-
-<p style="border-left: solid; border-width:10px; border-color: #0faeb0; background-color: aliceblue; padding: 10px;"> 
-За допомогою <span style="color: #0faeb0">**Процедурної генерації**</span> можна створювати випадкові явища та декорації в ігрових світах та кіносценах, а також створювати перешкоди, але з дотриманням певних правил. A <span style="color: #0faeb0">seed</span> - це означає, що ти можеш отримувати однакові результати кожного разу, якщо використовуєш той самий seed.</p>
-
---- task ---
-
-У цьому коді використовується цикл `for` разом з `randint()`, щоб підбирати позиції для перешкод. Виклик випадкової функції `seed()` спочатку означає, що ти завжди будеш отримувати однакові випадкові числа. Це означає, що перешкоди не будуть перестрибувати на наступний кадр, і ти можеш змінювати seed до тих пір, поки не отримаєш такий seed, який розташує перешкоди рівномірно.
-
---- code ---
----
-language: python
-filename: main.py - draw_obstacles()
----
-
-def draw_obstacles():
-  
-  seed(12345678) #Підійде будь-яке число
-  
-  for i in range(6):  
-    ob_x = randint(0, height)
-    ob_y = randint(0, height) + frame_count
-    ob_y %= height
-    text('🌵', ob_x, ob_y) #Заміни на свою перешкоду
-
---- /code ---
-
-Корисна інформація:
-
-[[[using-seed-in-python]]]
-
-[[[generic-python-for-loop-repeat]]]
-
---- /task ---
-
---- collapse ---
----
-title: Попередження щодо епілепсії
----
-
-Тестування твоєї програми може викликати напади епілепсії у людей, які страждають від світлочутливості. Якщо у тебе світлочутлива епілепсія або ти відчуваєш, що може статися напад, не запускай програму. Натомість ти можеш:
-- Переконатися, що ти додав(-ла) рядок коду `seed()`, щоб переконатися, що перешкоди будуть перестрибувати
-- Попросити когось запустити його для тебе
-- Рухайся далі та завершуй проєкт, а в кінці попроси когось запустити проєкт для тебе, а потім приступай до його налагодження
-- Зміни частоту кадрів перед запуском програми, додавши `frame_rate(1)` на початку `setup()`. Ти зможеш видалити його після того, як переконаєшся, що помилки немає
-
---- /collapse ---
-
---- task ---
-
-**Тест:** Запустивши свою програму, ти побачиш на екрані безліч об'єктів, які обертаються, потрапляючи на дно.
-
-Змінюй свій код до тих пір, поки перешкоди будуть тобі до вподоби. Ти можеш:
-
-+ Змінювати seed, щоб отримати перешкоди в різних стартових позиціях
-+ Змінювати кількість повторень циклу, щоб отримати різну кількість перешкод
-+ Регулювати розмір перешкод
-
-**Порада:** Переконайся, що перешкоди можливо обійти, але це має бути не занадто легко.
 
 --- /task ---
 
 --- task ---
 
-**Налагодження:** Можливо, у твоєму проєкті знайдуться помилки, які потрібно буде виправити. Ось деякі поширені помилки.
-
---- collapse ---
----
-title: Малюється лише одна перешкода
----
-
-Перевір свою функцію, яка створює багато перешкод:
- + Переконайся, що використовується цикл `for` для виклику функцію малювання перешкод більше одного разу
- + Переконайся, що використовується `randint()`, щоб змінити координати (x, y), які передаються у функцію малювання перешкод
- + Переконайся, що ти використовував(-ла)`ob_x` та `ob_y` в якості координат для перешкоди
-
-Наприклад:
-
---- code ---
----
-language: python
-filename: main.py — draw_obstacles()
----
-
-def draw_obstacles():
-
-  seed(12345678)
-  
-  for i in range(6):  
-    ob_x = randint(0, height)
-    ob_y = randint(0, height) + frame_count
-    ob_y %= height
-    text('🌵', ob_x, ob_y) #Заміни на свою перешкоду
-
---- /code ---
-
---- /collapse ---
-
---- collapse ---
----
-title: Перешкоди змінюють свою позицію кожного разу, коли малюється кадр
----
-
-Переконайся, що ти використовував(-ла) `seed()` всередині функції, яка малює багато перешкод.
-
---- /collapse ---
+**Test:** Run your code and the cactus emoji should move down the screen until it reaches the bottom.
 
 --- /task ---
-
-<p style="border-left: solid; border-width:10px; border-color: #0faeb0; background-color: aliceblue; padding: 10px;"> 
-Програмісти використовують багато хитрих прийомів, наприклад, оператор `%`, щоб змусити об'єкти обертатися навколо екрану, та `seed()`, для генерації однакових випадкових чисел. Чим більше ти будеш кодити, тим більше хитрих трюків ти освоїш.</p>
-
---- save ---

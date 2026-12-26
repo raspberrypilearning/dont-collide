@@ -1,29 +1,41 @@
 ---
 title: Μη συγκρουστείς!
 hero_image: images/banner.png
-description: Δημιούργησε ένα ατελείωτο παιχνίδι δρομέα όπου ο χαρακτήρας σου πρέπει
-  να αποφεύγει τη σύγκρουση με τα εμπόδια
+description:
+  - Build an endless runner game where your character must avoid colliding
+  - with obstacles
+meta_title: Python coding projects for kids and teens | Don't collide!
+meta_description: Learn Python with the Raspberry Pi Foundation's coding projects for kids and teens. Build a scrolling runner game in Python and avoid obstacles.
 version: 4
-listed: true
+listed: false
 copyedit: true
-last_tested: '2021-10-06'
+last_tested: "2021-10-06"
 steps:
-- title: Εισαγωγή
-- title: Ορίζοντας το θέμα
-- title: Δημιούργησε τα εμπόδια
-  completion:
-  - engaged
-- title: Ανίχνευση σύγκρουσης
-- title: Επιτάχυνε!
-  completion:
-  - internal
-- title: Αναστοχασμός
-  knowledge_quiz:
-    path: quiz1
-    version: 1
-    questions: 3
-    passing_score: 3
-  completion:
-  - external
-- title: Αναβάθμιση του έργου σου
-- title: Μοιράσου
+  - 
+    title: What you will make
+  - 
+    title: Set the scene
+  - 
+    title: Create an obstacle
+    completion:
+      - engaged
+  - 
+    title: Random obstacles
+  - 
+    title: Lots of obstacles
+  - 
+    title: Collisions
+    completion:
+      - internal
+  - 
+    title: Quick quiz
+    knowledge_quiz:
+      path: quiz1
+      version: 1
+      questions: 3
+      passing_score: 3
+    completion:
+      - external
+  - 
+    title: Challenge
+    challenge: true

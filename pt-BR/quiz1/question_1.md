@@ -8,30 +8,30 @@ Divirta-se!
 
 --- question ---
 ---
-legend: Pergunta 1 de 3
+legend: Question 1 of 3
 ---
 
 Você usou muitas declarações `if` para controlar o comportamento do seu jogo. Algumas delas podem ter condições mais complexas, usando `and` para fazer vários testes de uma vez. Se você executasse o seguinte trecho de código condicional, que resultado você esperaria?
 
 ```python
-pontos = 5000
-vidas = 2
+score = 5000
+lives = 2
 
-if pontos >= 5000 and vidas >= 3:
-  print('Ótimo voo!')
+if score >= 5000 and lives >= 3:
+  print('Great flying!')
 
-if pontos >= 5000: 
-  print('Indo bem!')
-  if vidas > 1:
-    print('Continue!')
+if score >= 5000: 
+  print('Doing well!')
+  if lives > 1:
+    print('Keep going!')
   else:
-    print('Mas tenha cuidado!')
+    print('But be careful!')
 
-elif vidas > 1:
-  print('Se esforce mais!')
+elif lives > 1:
+  print('Push harder!')
 
 else:
-  print('Vá para a base!')
+  print('Head for base!')
 ```
 
 --- choices ---
@@ -63,7 +63,7 @@ Indo bem!
 ```
   --- feedback ---
 
-Quase, mas `pontos >= 5000` não é a única condição que o programa consideraria verdadeira durante a execução.
+Quase, mas `pontos >= 5.000` não é a única condição que o programa consideraria verdadeira durante a execução.
 
   --- /feedback ---
 

@@ -12,13 +12,13 @@ Gebruik verschillende emoji's om de speler en de obstakels weer te geven.
 
 --- task ---
 
-Teken de speler of de obstakels in plaats daarvan met vormen (dit heb je geleerd in het project [Maak een gezicht](https://projects.raspberrypi.org/nl-NL/projects/editor-make-a-face/editor){:target="_blank"}).
+Teken de speler of de obstakels in plaats daarvan met vormen (dit heb je geleerd in het project [Maak een gezicht](https://projects.raspberrypi.org/en/projects/editor-make-a-face/editor){:target="_blank"}).
 
 --- /task ---
 
 --- task ---
 
-Teken de speler of de obstakels in plaats daarvan met behulp van afbeeldingen (dit heb je geleerd in het project [Raket lancering](https://projects.raspberrypi.org/nl-NL/projects/editor-rocket-launch/editor){:target="_blank"}).
+Teken de speler of de obstakels in plaats daarvan met behulp van afbeeldingen (dit heb je geleerd in het project [Raket lancering](https://projects.raspberrypi.org/en/projects/editor-rocket-launch/editor){:target="_blank"}).
 
 --- /task ---
 

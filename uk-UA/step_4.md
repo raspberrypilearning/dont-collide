@@ -1,37 +1,19 @@
-## Виявлення зіткнень
+## Random obstacles
 
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex-basis: 200px; flex-grow: 1; margin-right: 15px;">
-Нескінченні ігри раннери зазвичай закінчуються, коли гравець зіштовхується з перешкодою.
-</div>
-<div>
 
-![Зображення завершеної гри.](images/collision.png){:width="300px"}
-
-</div>
-</div>
-
-Тепер ти можеш налаштувати свого персонажа так, щоб він реагував на зіткнення з перешкодою.
-
-<p style="border-left: solid; border-width:10px; border-color: #0faeb0; background-color: aliceblue; padding: 10px;">
-<span style="color: #0faeb0">**Виявлення зіткнень**</span> - це визначення того, коли два об'єкти, створені всередині комп'ютерної симуляції - чи то гра, чи то анімація, чи то щось інше - торкаються один одного. Здійснити це можна кількома способами, наприклад: 
-  - перевірити, якщо колір, який з'являється в місці розташування об'єкта, є кольором безпосередньо цього об'єкта, або є іншим кольором
-  - відстежувати фігуру кожного об'єкта та перевіряти, чи не перетинаються ці фігури
-  - створити навколо об'єкта сукупність межових точок, або ліній, та перевіряти, чи не контактують вони з будь-якими іншими об'єктами для 'зіткнення'
-При виявленні такого зіткнення, програма може на це певним чином відреагувати. У відеоіграх це зазвичай використовується для нанесення шкоди (якщо гравець стикається з ворогом або небезпекою) або для надання користі (якщо гравець стикається з бонусом).
-</p>
+Currently, the obstacle disappears off the bottom of the screen, because its `obstacle_y` position becomes larger than the screen size.
 
 --- task ---
 
-У твоїй функції `draw_player()`, створи змінну з назвою `collide` та налаштуй її на отримання кольору позиції гравця.
+Use the modulo (%) operator to divide the y position by the screen size and give you the **remainder**. This makes the obstacle reappear at the top!
 
 --- code ---
 ---
-language: python
-filename: main.py - draw_player()
+language: python line_numbers: true line_number_start: 13
+line_highlights: 16
 ---
 
-collide = get(mouse_x, player_y)
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 + frame_count obstacle_y = obstacle_y % screen_size text('🌵', obstacle_x, obstacle_y)
 
 --- /code ---
 
@@ -39,171 +21,46 @@ collide = get(mouse_x, player_y)
 
 --- task ---
 
-Створи умову для перевірки, `if`змінна `collide` збігається зі змінною `safe` - якщо це так, тоді твій персонаж буде безпечно торкатися фону та не зіткнеться з перешкодою.
-
-Перемісти код для малювання персонажа всередину своєї умови `if collide == safe` та додай код в оператор `else`, щоб змусити персонажа реагувати на зіткнення.
-
-**Обирай:** Як буде реагувати твій персонаж? Ти можеш:
-+ Змінити зображення на варіант `crashed`
-+ Використовувати інші емодзі для персонажа
-+ Використати `tint()` дня зміни зовнішнього вигляду зображення. Не забудь викликати `no_tint()` після малювання зображення
-
---- collapse ---
----
-title: Зміна зображення
----
-
-Ти можеш вибрати інше зображення для твого персонажа при зіткненні з перешкодою.
-
-Ось приклад:
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():
-  player_y = int(height * 0.8)
-
-  collide = get(mouse_x, player_y)
-
-  if collide == safe: #Для фону
-    image(skiing, mouse_x, player_y, 30, 30)
-  else: #Зіткнення
-    image(crashed, mouse_x, player_y, 30, 30)
-
---- /code ---
-
---- /collapse ---
-
---- collapse ---
----
-title: Використання символів емодзі
----
-
-Ти можеш використовувати символи емодзі у функції p5 `text()`, щоб зобразити свого персонажа, який зіткнувся з перешкодою.
-
-Ось приклад:
-
---- code ---
----
-language: python
-filename: main.py - setup()
----
-
-def setup():
-  size(400, 400)
-  text_size(40) #Керування розміром емодзі 
-  text_align(CENTER, TOP) #Розташування навколо центру
-
---- /code ---
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():
-  if collide == safe: #Для фону
-    text('🎈', mouse_x, player_y)
-  else: #Зіткнення
-    text('💥', mouse_x, player_y)
-
---- /code ---
-
---- /collapse ---
-
-[[[processing-tint]]]
-
-[[[generic-theory-simple-colours]]]
+**Test:** Run your code and you should see the obstacle reach the bottom of the screen and then restart from the top.
 
 --- /task ---
 
 --- task ---
 
-**Тест:** Перевір, чи визначається зіткнення та чи здійснюється реагування кожного разу, коли відбувається зіткнення.
+Add a line of code for a random **seed**. A seed lets you generate the same random numbers in each frame.
+
+--- code ---
+---
+language: python line_numbers: true line_number_start: 12
+line_highlights: 14
+---
+
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = 200 obstacle_y = 200 + frame_count
+
+--- /code ---
 
 --- /task ---
 
 --- task ---
 
-**Налагодження:** Можливо, у твоєму проєкті знайдуться помилки, які потрібно буде виправити. Ось деякі поширені помилки.
+Update the code so that the x, y coordinates for the obstacle are generated randomly.
 
---- collapse ---
+--- code ---
 ---
-title: При досягненні перешкоди не відбувається зіткнення
+language: python line_numbers: true line_number_start: 12
+line_highlights: 15-16
 ---
 
-Якщо твій персонаж торкається перешкоди та нічого не відбувається, є декілька моментів, які тобі варто перевірити:
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = randint(0, screen_size) obstacle_y = randint(0, screen_size) + frame_count
 
- - Переконайся, що ти викликаєш `draw_obstacles()` перед `draw_players()`. Якщо перевіряти наявність зіткнень перед тим, як малювати перешкоди - не буде ніяких перешкод, з якими можна зіткнутися!
- - Переконайся, що ти використовуєш той самий колір при малюванні об'єкта та в операторі `if`, який перевіряє наявність зіткнення. Щоб переконатися в цьому, використовуй в обох місцях однакову змінну `global`.
- - Ти малюєш персонажа перед тим, як перевірити колір координат курсора миші? Якщо так, то ти завжди будеш отримувати тільки колір від гравця. Спочатку потрібно перевірити колір, а вже **потім** намалювати персонажа.
- - Чи є у тебе код в частині `else`, який буде робити інші дії при виявленні зіткнення, наприклад, зміна кольору або використання іншого зображення?
- - Чи правильно були розставлені відступи в коді для оператора `if`, щоб він виконувався при виконанні умови?
-
-Виведення кольору пікселя, який перевіряється на наявність зіткнень - може бути корисним:
-
-```python
-  print(red(collide), green(collide), blue(collide))
-```
-
-Ти також можеш створити коло навколо точки, яку ти перевіряєш, та відрегулювати цю точку, якщо це необхідно:
-
-```python
-  no_fill()
-  ellipse(mouse_x, player_y, 10, 10) #Малювання точки зіткнення
-```
-
---- /collapse ---
+--- /code ---
 
 --- /task ---
 
 --- task ---
 
-**За бажанням:** Наразі ти виявляєш зіткнення лише на одному пікселі свого персонажа. Ти також можеш виявити зіткнення на інших пікселях на краю персонажа, наприклад, внизу або на лівому та правому краях персонажа.
-
---- collapse ---
----
-title: Виявлення зіткнень на декількох пікселях
----
-
-```python
-def draw_player():
-
-  player_y = int(height * 0.8)
-  #Корисно для налагодження
-  #Намалюй кола навколо пікселів, щоб перевірити наявність зіткнень
-
-  no_fill()
-  ellipse(mouse_x, player_y, 10, 10) #Малювання точки зіткнення
-  ellipse(mouse_x, player_y + 40, 10, 10)
-  ellipse(mouse_x - 12, player_y + 20, 10, 10)
-  ellipse(mouse_x + 12, player_y + 20, 10, 10)
-
-  collide = get(mouse_x, player_y)
-  collide2 = get(mouse_x - 12, player_y + 20)
-  collide3 = get(mouse_x + 12, player_y + 20)
-  collide4 = get(mouse_x, player_y + 40)
-
-  if mouse_x < width: #Від лівого краю екрану
-    collide2 = safe
-
-  if mouse_x > width: #Від правого краю екрану
-    collide3 = safe
-
-  if collide == safe and collide2 == safe and collide3 == safe and collide4 == safe:
-    text('🎈', mouse_x, player_y)
-  else:
-    text('💥', mouse_x, player_y)
-```
-
---- /collapse ---
-
-Ти навіть можеш використати цикл та перевірити багато різних пікселів. Саме так працює виявлення зіткнень в іграх.
+**Test:** Run your code and you should see the cactus appear at a random position. Change the `1234` value inside the seed to another number and it will appear somewhere else.
 
 --- /task ---
-
---- save ---

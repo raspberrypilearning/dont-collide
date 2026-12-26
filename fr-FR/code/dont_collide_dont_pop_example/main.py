@@ -30,7 +30,7 @@ def dessine_joueur():
   
     joueur_y = int(height * 0.8)
   
-    collision = get(mouse_x, joueur_y).hex
+    collision = get(mouse_X, joueur_y).hex
     collision2 = get(mouse_x - 12, joueur_y + 20).hex
     collision3 = get(mouse_x + 12, joueur_y + 20).hex
     collision4 = get(mouse_x, joueur_y + 40).hex
