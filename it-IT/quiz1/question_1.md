@@ -8,30 +8,30 @@ Divertiti!
 
 --- question ---
 ---
-legend: Domanda 1 di 3
+legend: Question 1 of 3
 ---
 
 Hai usato molte istruzioni `if` per controllare il comportamento del tuo gioco. Alcuni di loro potrebbero aver avuto condizioni più complesse, utilizzando `and` per eseguire più test contemporaneamente. Se eseguissi la seguente parte di codice condizionale, quale ti aspetteresti che sia l'output?
 
 ```python
-punteggio = 5000
-vite = 2
+score = 5000
+lives = 2
 
-if punteggio >= 5000 and vite >= 3:
-  print('Gran volo!')
+if score >= 5000 and lives >= 3:
+  print('Great flying!')
 
-if punteggio >= 5000: 
-  print('Stai facendo bene!')
-  if vite > 1:
-    print('Continua così!')
+if score >= 5000: 
+  print('Doing well!')
+  if lives > 1:
+    print('Keep going!')
   else:
-    print('Ma fa attenzione!')
+    print('But be careful!')
 
-elif vite > 1:
-  print('Insisti!')
+elif lives > 1:
+  print('Push harder!')
 
 else:
-  print('Verso la base!')
+  print('Head for base!')
 ```
 
 --- choices ---
@@ -42,7 +42,7 @@ Gran volo!
 ```
   --- feedback ---
 
-Mentre `punteggio >= 5000` è vero, per ognuna delle condizioni `and` entrambe devono essere vere, e `vite >= 3` falsa.
+Mentre `score >= 5000` è vero, per ognuna delle condizioni `and` entrambe devono essere vere, e `lives >= 3` falsa.
 
   --- /feedback ---
 
@@ -53,7 +53,7 @@ Continua così!
 ```
   --- feedback ---
 
-Questo è corretto — `punteggio >= 5000` è vera, e così lo è `vite > 1` sulla dichiarazione indentata `if`.
+Questo è corretto — `score >= 5000` è vera, e così lo è `lives > 1` sulla dichiarazione indentata `if`.
 
   --- /feedback ---
 
@@ -63,7 +63,7 @@ Stai facendo bene!
 ```
   --- feedback ---
 
-Ci sei vicino, ma `punteggio >= 5000` non è la sola condizione che il programma riterrebbe vera durante l'esecuzione.
+Ci sei vicino, ma `score >= 5000` non è la sola condizione che il programma riterrebbe vera durante l'esecuzione.
 
   --- /feedback ---
 
@@ -73,7 +73,7 @@ Insisti!
 ```
   --- feedback ---
 
-Mentre `vite > 1` è vera, solo il codice dentro la prima condizione vera nelle dichiarazioni `if`/`elif`/`else` è eseguita, e `vite > 1` non è la prima condizione che è vera.
+Mentre `lives > 1` è vera, solo il codice dentro la prima condizione vera nelle dichiarazioni `if`/`elif`/`else` è eseguita, e `lives > 1` non è la prima condizione che è vera.
 
   --- /feedback ---
 

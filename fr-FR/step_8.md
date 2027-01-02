@@ -12,13 +12,13 @@ Utilise différents emojis pour représenter le joueur et les obstacles.
 
 --- task ---
 
-Dessine le joueur ou les obstacles en utilisant des formes à la place (tu as appris cela dans le projet [Faire un visage](https://projects.raspberrypi.org/fr-FR/projects/editor-make-a-face/editor){:target="_blank"}).
+Dessine le joueur ou les obstacles en utilisant des formes à la place (tu as appris cela dans le projet [Faire un visage](https://projects.raspberrypi.org/en/projects/editor-make-a-face/editor){:target="_blank"}).
 
 --- /task ---
 
 --- task ---
 
-Dessine le joueur ou les obstacles en utilisant des images à la place (tu as appris cela dans le projet [Lancement de fusée](https://projects.raspberrypi.org/fr-FR/projects/editor-rocket-launch/editor){:target="_blank"}).
+Dessine le joueur ou les obstacles en utilisant des images à la place (tu as appris cela dans le projet [Lancement de fusée](https://projects.raspberrypi.org/en/projects/editor-rocket-launch/editor){:target="_blank"}).
 
 --- /task ---
 

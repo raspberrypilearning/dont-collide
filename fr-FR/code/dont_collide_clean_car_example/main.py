@@ -78,6 +78,6 @@ def draw():
         text_size(20)
         text_align(CENTER, TOP)  # position près du centre, en haut
         dessine_obstacles()
-        dessine_joueur()
+        dessine_joueur() 
   
 run()

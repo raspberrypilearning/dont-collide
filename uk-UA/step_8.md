@@ -1,19 +1,67 @@
-## Поділитися
+## Challenge
 
-Якщо ти перебуваєш у клубі, чому б не поділитися своїм проєктом з друзями?
+--- challenge ---
 
-Ти також можеш показати своїй родині, як працює твій проєкт, надіславши їм посилання.
-
-Щоб отримати посилання, натисни на кнопку **Share** у правому верхньому куті сторінки твого редактора Trinket та вибери **Link**.
-
-![Кнопка меню "Поділитися" збільшена, з підсвічуванням "Посилання".](images/share-button.png)
-
-**Порада:** Ти можеш поділитися посиланням на свій проєкт, навіть якщо у тебе немає облікового запису в Trinket; однак без облікового запису посилання на твій проєкт буде змінюватися щоразу, коли ти його будеш оновлювати. Якщо ти вже поділився посиланням з кимось, тобі потрібно буде надіслати нове посилання, щоб вони побачили внесені зміни.
+Now it is over to you! Use the skills you have learned to finish the game.
 
 --- task ---
 
-Надихай спільноту Raspberry Pi Foundation своїм проєктом!
-
-Для того, щоб твій проєкт був доданий до студії ['Не зіткнись! - Бібліотека спільноти'](https://wke.lt/w/s/KobNfx){:target="_blank"}, будь ласка, заповни [цю форму](https://form.raspberrypi.org/f/community-project-submissions){:target="_blank"}.
+Use different emojis to represent the player and the obstacles.
 
 --- /task ---
+
+--- task ---
+
+Draw the player or the obstacles using shapes instead (you learned this in the [Make a face](https://projects.raspberrypi.org/en/projects/editor-make-a-face/editor){:target="_blank"} project).
+
+--- /task ---
+
+--- task ---
+
+Draw the player or the obstacles using images instead (you learned this in the [Rocket launch](https://projects.raspberrypi.org/en/projects/editor-rocket-launch/editor){:target="_blank"}  project).
+
+--- /task ---
+
+--- task ---
+
+Change one line of code to make the obstacles move faster.
+
+--- /task ---
+
+--- task ---
+
+Create a variable and add one to it each time the player crashes.
+
+--- /task ---
+
+--- task ---
+
+Make the obstacles move faster after every crash.
+
+--- /task ---
+
+--- task ---
+
+Add an item for the player to pick up, which disappears when the player touches it.
+
+--- /task ---
+
+--- task ---
+
+Add a variable to keep track of the player's score.
+
+--- /task ---
+
+--- task ---
+
+Stop the game if the player crashes.
+
+--- /task ---
+
+--- task ---
+
+Display a text message on the screen to say 'Game over'.
+
+--- /task ---
+
+--- /challenge ---

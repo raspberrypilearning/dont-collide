@@ -8,16 +8,12 @@ Maak een variabele om de kleur op te slaan die de speler-emoji op dat moment raa
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 8
+language: python line_numbers: true line_number_start: 8
 line_highlights: 9
 ---
- 
-def teken_speler():
-    speler_aan = get(mouse_x, 320).hex
-    text('🤠', mouse_x, 320)
-  
+
+def draw_player(): player_on = get(mouse_x, 320).hex text('🤠', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---
@@ -28,19 +24,13 @@ Als de speler de veilige kleur raakt, teken dan de emoji van de speler. Als dat 
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 8
+language: python line_numbers: true line_number_start: 8
 line_highlights: 10, 12-13
 ---
- 
-def teken_speler():
-    speler_aan = get(mouse_x, 320).hex
-    if speler_aan == veilig.hex: 
-        text('🤠', mouse_x, 320)
-    else:  
-        text('💥', mouse_x, 320)
-  
+
+def draw_player(): player_on = get(mouse_x, 320).hex if player_on == safe.hex: text('🤠', mouse_x, 320) else:  
+text('💥', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---

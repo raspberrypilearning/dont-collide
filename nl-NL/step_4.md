@@ -9,18 +9,12 @@ Gebruik de modulo (%) operator om de y-positie te delen door de schermgrootte, j
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 13
+language: python line_numbers: true line_number_start: 13
 line_highlights: 16
 ---
- 
-def teken_obstakels():
-    obstakel_x = 200
-    obstakel_y = 200 + frame_count
-    obstakel_y = obstakel_y % scherm_grootte
-    text('🌵', obstakel_x, obstakel_y) 
-  
+
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 + frame_count obstacle_y = obstacle_y % screen_size text('🌵', obstacle_x, obstacle_y)
+
 --- /code ---
 
 --- /task ---
@@ -37,17 +31,12 @@ Voeg een regel code toe voor een willekeurige **seed**. Met een seed kun je in e
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 12
+language: python line_numbers: true line_number_start: 12
 line_highlights: 14
 ---
- 
+
 # Draw obstacles function goes here
-def teken_obstakels():
-    seed(1234)
-    obstakel_x = 200
-    obstakel_y = 200 + frame_count
+def draw_obstacles(): seed(1234) obstacle_x = 200 obstacle_y = 200 + frame_count
 
 --- /code ---
 
@@ -59,17 +48,12 @@ Werk de code bij zodat de x- en y-coördinaten voor het obstakel willekeurig wor
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 12
+language: python line_numbers: true line_number_start: 12
 line_highlights: 15-16
 ---
- 
+
 # Draw obstacles function goes here
-def teken_obstakels():
-    seed(1234)
-    obstakel_x = randint(0, scherm_grootte)
-    obstakel_y = randint(0, scherm_grootte) + frame_count
+def draw_obstacles(): seed(1234) obstacle_x = randint(0, screen_size) obstacle_y = randint(0, screen_size) + frame_count
 
 --- /code ---
 

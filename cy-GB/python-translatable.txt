@@ -1,69 +1,17 @@
-cyflymder
+diogel
 
-sgor
+draw_player
 
 llunio_rhwystrau
 
-Wedi cyrraedd cyflymder
+obstacle_x
 
-rh_x
+obstacle_y
 
-rh_y
+screen_size
 
-sgio
+player_on
 
-wedi_taro
+sgor
 
-chwaraewr_y
-
-taro
-
-diogel
-
-lefel
-
-taro2
-
-taro3
-
-taro4
-
-chwaraewr_diogel
-
-chwaraewr_wedi_taro
-
-chwaraewr_x
-
-car
-
-bywydau
-
-anorchfygol
-
-dangos_sgor
-
-🎉🎉 Wedi ennill! 🎉🎉
-
-dangos_bywydau
-
-roced
-
-craig
-
-dosbarthiad_ar_hap
-
-chwaraewr
-
-rhwystr
-
-Hedfan heb ei ail!
-
-Ti'n gwneud yn dda!
-
-Dal ati!
-
-Ond bydd yn ofalus!
-
-Gwthia'n galetach!
-
-Am adre!
+lives

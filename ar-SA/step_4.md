@@ -1,37 +1,19 @@
-## كشف الاصطدام
+## Random obstacles
 
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex-basis: 200px; flex-grow: 1; margin-right: 15px;">
-غالبًا ما تنتهي ألعاب الركض التي لا نهاية لها عندما يصطدم اللاعب بعائق.
-</div>
-<div>
 
-![صورة الخطوة النهائية.](images/collision.png){:width="300px"}
-
-</div>
-</div>
-
-يمكنك الآن إعداد المشغل للرد على تصادم عقبة.
-
-<p style="border-left: solid; border-width:10px; border-color: #0faeb0; background-color: aliceblue; padding: 10px;">
-<span style="color: #0faeb0"> **اكتشاف الاصطدام** </span> يحدد متى يتلامس كائنان تم إنشاؤهما داخل محاكاة الكمبيوتر - سواء كانت لعبة أو رسمًا متحركًا أو أي شيء آخر. هناك عدة طرق للقيام بذلك ، على سبيل المثال: 
-  - التحقق مما إذا كانت الألوان التي تظهر في موقع كائن ما هي ألوان ذلك الكائن ، أو ألوان مختلفة
-  - تتبع شكل كل كائن ، والتحقق مما إذا كانت تلك الألوان تتداخل الأشكال
-  - إنشاء مجموعة من النقاط الحدودية ، أو الخطوط ، حول كائن والتحقق مما إذا كانت تتلامس مع أي كائنات أخرى "قابلة للتصادم"
-عند اكتشاف مثل هذا التصادم ، يمكن للبرنامج أن يتفاعل بطريقة ما. في لعبة فيديو ، يكون هذا عادةً لتسبب الضرر (إذا اصطدم اللاعب مع عدو أو خطر) أو لمنح فائدة (إذا اصطدم اللاعب بقوة).
-</p>
+Currently, the obstacle disappears off the bottom of the screen, because its `obstacle_y` position becomes larger than the screen size.
 
 --- task ---
 
-في دالة `()draw_player` الخاصة بك ، قم بإنشاء متغير يسمى `collide` وقم بتعيينه للحصول على اللون في موضع المشغل.
+Use the modulo (%) operator to divide the y position by the screen size and give you the **remainder**. This makes the obstacle reappear at the top!
 
 --- code ---
 ---
-language: python
-filename: main.py - draw_player()
+language: python line_numbers: true line_number_start: 13
+line_highlights: 16
 ---
 
-collide = get(mouse_x, player_y)
+def draw_obstacles(): obstacle_x = 200 obstacle_y = 200 + frame_count obstacle_y = obstacle_y % screen_size text('🌵', obstacle_x, obstacle_y)
 
 --- /code ---
 
@@ -39,171 +21,46 @@ collide = get(mouse_x, player_y)
 
 --- task ---
 
-قم بإنشاء شرط للتحقق `if` اذا كان المتغير `collide` هو نفسه المتغير `safe` - وإذا كان كذلك، فإن لاعبك يلامس الخلفية بأمان ولم يصطدم بأي عائق.
-
-انقل الكود الخاص بك لرسم لاعبك داخل `if collide == safe`وأضف تعليمات برمجية في عبارة `else` لجعل اللاعب يتفاعل مع التصادم.
-
-**اختر:** كيف يجب أن يتفاعل لاعبك؟ يمكنك:
-+ قم بتغيير الصورة إلى إصدار `crashed`
-+ استخدم رمزًا تعبيريًا مختلفًا للاعب
-+ يمكنك استخدام `()tint` لتغيير مظهر الصورة ، لا تنس الاتصال بـ `()no_tint` بعد رسم الصورة
-
---- collapse ---
----
-title: قم بتغيير الصورة
----
-
-يمكنك استخدام صورة مختلفة لتمثيل المشغل الخاص بك عندما يصطدم بعائق.
-
-إليك مثالاً:
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():
-  player_y = int(height * 0.8)
-
-  collide = get(mouse_x, player_y)
-
-  if collide == safe: #في الخلفية
-    image(skiing, mouse_x, player_y, 30, 30)
-  else: #اصطدمت
-    image(crashed, mouse_x, player_y, 30, 30)
-
---- /code ---
-
---- /collapse ---
-
---- collapse ---
----
-title: استخدم أحرف الرموز التعبيرية
----
-
-يمكنك استخدام أحرف الرموز التعبيرية في دالةp5 `()text` لاستخدام رمز تعبيري لتمثيل المشغل الخاص بك.
-
-إليك مثالاً:
-
---- code ---
----
-language: python
-filename: main.py - setup()
----
-
-def setup():
-  size(400, 400)
-  text_size(40) #يتحكم في حجم الرموز التعبيرية 
-  text_align(CENTER, TOP) #موضع حول المركز
-
---- /code ---
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():
-  if collide == safe: #في الخلفية
-    text('🎈', mouse_x, player_y)
-  else: #اصطدمت
-    text('💥', mouse_x, player_y)
-
---- /code ---
-
---- /collapse ---
-
-[[[processing-tint]]]
-
-[[[generic-theory-simple-colours]]]
+**Test:** Run your code and you should see the obstacle reach the bottom of the screen and then restart from the top.
 
 --- /task ---
 
 --- task ---
 
-**الاختبار:** تحقق مما إذا تم اكتشاف تصادم ويحدث التفاعل في كل مرة يحدث فيها تصادم.
+Add a line of code for a random **seed**. A seed lets you generate the same random numbers in each frame.
+
+--- code ---
+---
+language: python line_numbers: true line_number_start: 12
+line_highlights: 14
+---
+
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = 200 obstacle_y = 200 + frame_count
+
+--- /code ---
 
 --- /task ---
 
 --- task ---
 
-**تصحيح:** قد تجد بعض الأخطاء في مشروعك والتي تحتاج إلى إصلاحها. فيما يلي بعض الأخطاء الشائعة.
+Update the code so that the x, y coordinates for the obstacle are generated randomly.
 
---- collapse ---
+--- code ---
 ---
-title: لا يوجد تصادم عندما يصل اللاعب إلى عقبة
+language: python line_numbers: true line_number_start: 12
+line_highlights: 15-16
 ---
 
-إذا لامست شخصية اللاعب الخاص بك العقبة ولم يحدث شيء ، فهناك بعض الأشياء التي يجب عليك التحقق منها:
+# Draw obstacles function goes here
+def draw_obstacles(): seed(1234) obstacle_x = randint(0, screen_size) obstacle_y = randint(0, screen_size) + frame_count
 
- - تأكد من استدعاء `()draw_obstacles` قبل `()draw_players`. إذا قمت بالتحقق من وجود تصادمات قبل رسم العوائق في إطار ما ، فلن يكون هناك أي عوائق تصطدم بها!
- - تأكد من أنك تستخدم نفس اللون بالضبط عند رسم الكائن وفي جملة `if` للتحقق من التصادم. يمكنك التأكد من ذلك باستخدام نفس المتغير `العالمي` في كلا المكانين.
- - هل ترسم شخصية اللاعب قبل التحقق من اللون عند إحداثيات الفأرة؟ إذا كان الأمر كذلك ، فستحصل فقط على الألوان من المشغل. تحتاج إلى التحقق من اللون أولاً ثم رسم **ثم** المشغل.
- - هل لديك رمز في الجزء `else` للقيام بشيء مختلف عند اكتشاف تصادم ، مثل تطبيق صبغة أو استخدام صورة مختلفة؟
- - هل قمت بوضع مسافة بادئة صحيحة لشفرة برمجية عبارة `if` الخاصة بك بحيث يتم تشغيلها عند استيفاء الشرط؟
-
-يمكن أن تكون طباعة لون البكسل الذي تقوم بفحصه بحثًا عن تصادم مفيدًا:
-
-```python
-  print(red(collide), green(collide), blue(collide))
-```
-
-يمكنك أيضًا طباعة دائرة حول النقطة التي تتحقق منها وضبط النقطة التي تتحقق منها إذا كنت بحاجة إلى:
-
-```python
-  no_fill()
-  ellipse(mouse_x, player_y, 10, 10) #رسم نقطة الاصطدام
-```
-
---- /collapse ---
+--- /code ---
 
 --- /task ---
 
 --- task ---
 
-**اختياري:** في الوقت الحالي ، أنت تكتشف فقط تصادمات عند بكسل واحد في المشغل. يمكنك أيضًا اكتشاف التصادمات عند وحدات البكسل الأخرى على حافة المشغل ، مثل الحواف السفلية أو اليسرى واليمنى.
-
---- collapse ---
----
-title: كشف الاصطدام بوحدات بكسل متعددة
----
-
-```python
-def draw_player():
-  
-  player_y = int(height * 0.8)
-  # مفيد لتصحيح الأخطاء
-  # ارسم دوائر حول البكسل للتحقق من الاصطدامات
-
-  no_fill()
-  ellipse(mouse_x, player_y, 10, 10) #رسم نقطة الاصطدام
-  ellipse(mouse_x, player_y + 40, 10, 10)
-  ellipse(mouse_x - 12, player_y + 20, 10, 10)
-  ellipse(mouse_x + 12, player_y + 20, 10, 10)
-
-  collide = get(mouse_x, player_y)
-  collide2 = get(mouse_x - 12, player_y + 20)
-  collide3 = get(mouse_x + 12, player_y + 20)
-  collide4 = get(mouse_x, player_y + 40)
-  
-  if mouse_x < width: #من يسار الشاشة
-    collide2 = safe
-  
-  if mouse_x > width: #من يمين الشاشة
-    collide3 = safe
-    
-  if collide == safe and collide2 == safe and collide3 == safe and collide4 == safe:
-    text('🎈', mouse_x, player_y)
-  else:
-    text('💥', mouse_x, player_y)
-```
-
---- /collapse ---
-
-يمكنك حتى استخدام حلقة والتحقق من الكثير من وحدات البكسل المختلفة. هذه هي الطريقة التي يعمل بها اكتشاف الاصطدام في الألعاب.
+**Test:** Run your code and you should see the cactus appear at a random position. Change the `1234` value inside the seed to another number and it will appear somewhere else.
 
 --- /task ---
-
---- save ---

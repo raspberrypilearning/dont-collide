@@ -1,19 +1,67 @@
-## 共有する
+## Challenge
 
-クラブにいる場合は、プロジェクトを友人と共有してみませんか？
+--- challenge ---
 
-プロジェクトがどのように機能するかを家族にリンクを送って示すこともできます。
-
-リンクを取得するには、Trinketの編集ページの右上にある[**Share**] メニューボタンに移動し、[**Link**] を選択します。
-
-![[Share] メニューボタンが拡張され、[Link] が強調表示されています。](images/share-button.png)
-
-**ヒント：** Trinketアカウントを持っていない場合でも、プロジェクトへのリンクを共有できます。ただし、アカウントがないと、プロジェクトを更新するたびにリンクは変更されます。 リンクを誰かと共有している場合は、変更のたびに新しいリンクを送らなければなりません。
+Now it is over to you! Use the skills you have learned to finish the game.
 
 --- task ---
 
-あなたのプロジェクトでRaspberry Pi Foundationコミュニティに刺激を与えてください！
-
-他の人が見ることができるよう、あなたのプロジェクトを私たちの ['Don't Collide - Community'](https://wke.lt/w/s/KobNfx){:target="_blank"}スタジオに送るには、 [このフォーム](https://form.raspberrypi.org/f/community-project-submissions){:target="_blank"}を使ってください。
+Use different emojis to represent the player and the obstacles.
 
 --- /task ---
+
+--- task ---
+
+Draw the player or the obstacles using shapes instead (you learned this in the [Make a face](https://projects.raspberrypi.org/en/projects/editor-make-a-face/editor){:target="_blank"} project).
+
+--- /task ---
+
+--- task ---
+
+Draw the player or the obstacles using images instead (you learned this in the [Rocket launch](https://projects.raspberrypi.org/en/projects/editor-rocket-launch/editor){:target="_blank"}  project).
+
+--- /task ---
+
+--- task ---
+
+Change one line of code to make the obstacles move faster.
+
+--- /task ---
+
+--- task ---
+
+Create a variable and add one to it each time the player crashes.
+
+--- /task ---
+
+--- task ---
+
+Make the obstacles move faster after every crash.
+
+--- /task ---
+
+--- task ---
+
+Add an item for the player to pick up, which disappears when the player touches it.
+
+--- /task ---
+
+--- task ---
+
+Add a variable to keep track of the player's score.
+
+--- /task ---
+
+--- task ---
+
+Stop the game if the player crashes.
+
+--- /task ---
+
+--- task ---
+
+Display a text message on the screen to say 'Game over'.
+
+--- /task ---
+
+--- /challenge ---

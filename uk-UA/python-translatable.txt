@@ -1,71 +1,17 @@
-швидкість
+safe
 
-рахунок
+draw_player
 
 draw_obstacles
 
-Досягнута швидкість
+obstacle_x
 
-Досягнуто рівня
+obstacle_y
 
-ob_x
+screen_size
 
-ob_y
+player_on
 
-skiing
+score
 
-crashed
-
-player_y
-
-collide
-
-safe
-
-level
-
-collide2
-
-collide3
-
-collide4
-
-safe_player
-
-crashed_player
-
-player_x
-
-car
-
-життя
-
-invulnerability
-
-display_score
-
-🎉🎉 Перемога! 🎉🎉
-
-display_lives
-
-rocket
-
-rock
-
-random_seed
-
-гравець
-
-obstacle
-
-Чудовий політ!
-
-Все добре!
-
-Не зупиняйся!
-
-Але будь обережним!
-
-Сильніше!
-
-Прямуй на базу!
+lives

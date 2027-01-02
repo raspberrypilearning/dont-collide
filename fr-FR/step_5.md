@@ -8,20 +8,12 @@ Ajoute une boucle et indente le code pour dessiner un obstacle. La boucle exécu
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 13
+language: python line_numbers: true line_number_start: 13
 line_highlights: 15-19
 ---
- 
-def dessine_obstacles():
-    seed(1234)
-    for i in range(8):
-        obstacle_x = randint(0, taille_ecran)
-        obstacle_y = randint(0, taille_ecran) + frame_count
-        obstacle_y = obstacle_y % taille_ecran
-        text('🌵', obstacle_x, obstacle_y)
-  
+
+def draw_obstacles(): seed(1234) for i in range(8): obstacle_x = randint(0, screen_size) obstacle_y = randint(0, screen_size) + frame_count obstacle_y = obstacle_y % screen_size text('🌵', obstacle_x, obstacle_y)
+
 --- /code ---
 
 Assure-toi que le code du seed est avant la boucle, sinon tous tes obstacles seront générés les uns sur les autres !

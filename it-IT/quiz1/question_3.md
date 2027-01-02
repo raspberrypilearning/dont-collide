@@ -1,6 +1,6 @@
 --- question ---
 ---
-legend: Domanda 3 di 3
+legend: Question 3 of 3
 ---
 
 Hai realizzato un gioco di cui sei davvero soddisfatto e lo hai condiviso. Un giocatore lo ha esaminato e ha condiviso alcuni feedback con alcuni cambiamenti che vorrebbe vedere.

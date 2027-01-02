@@ -1,41 +1,25 @@
-## Вибір теми
-
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex-basis: 200px; flex-grow: 1; margin-right: 15px;">
-Встанови тему своєї гри та створи персонажа, який буде слідувати за курсором миші.
-
-</div>
-<div>
-
-![Зображення черепахи розміром 100х100 на синьому фоні з розміром екрана 400х400.](images/theme-turtle.png){:width="300px"}
-
-</div>
-</div>
-
-Яка тематика твоєї гри? Ти можеш вибрати все, що завгодно. Ось деякі ідеї:
-- Спорт або хобі
-- Фільм, шоу або гра
-- Наука або природа
-- Або що-небудь інше!
+## Set the scene
 
 --- task ---
 
-Відкрий [стартовий проєкт](https://trinket.io/python/f60523b0ce){:target="_blank"}. Trinket відкриється в окремій вкладці браузера.
+Open the [starter project](https://editor.raspberrypi.org/en/projects/dont-collide-starter){:target="_blank"}.
 
 --- /task ---
 
 --- task ---
 
-**Обирай:** Встанови розмір свого полотна.
+Create a variable called `safe` to store the background colour.
+
+In the game, the player is safe if they are touching the background colour.
 
 --- code ---
 ---
-language: python
-filename: main.py - setup()
+language: python line_numbers: true line_number_start: 20
+line_highlights: 22-24
 ---
 
-def setup():    
-    size(400, 400)
+def draw():   
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe)
 
 --- /code ---
 
@@ -43,268 +27,74 @@ def setup():
 
 --- task ---
 
-Створи змінну з назвою `safe`, щоб зберегти колір фону, який був обраний тобою для своєї гри.
+**Test:** Run your code and you should see a coloured square.
 
-Це колір, на якому гравець може безпечно перебувати, і ти будеш використовувати цю змінну пізніше.
-
---- code ---
----
-language: python
-filename: main.py - draw()
----
-
-def draw():    
-    safe = color(200, 100, 0) #Додай колір, відповідно до твоєї теми   
-    background(safe)
-
---- /code ---
-
-[[[generic-theory-simple-colours]]]
+The colour is three numbers - the amount of red, green and blue. Try changing the numbers to any whole number between 0 and 255 to get a different colour.
 
 --- /task ---
 
 --- task ---
 
-**Тест:** Запусти свій код, щоб побачити колір фону. Змінюй його до тих пір, поки колір та розмір екрана тебе влаштує.
-
---- /task ---
-
-Тепер вибери персонажа, який буде вести гру та уникати перешкод. Це буде предмет, людина, тварина чи щось інше?
-
-Гравець з'явиться на фіксованій позиції `y` та на тій самій позиції `x`, що і курсор миші, яка зберігається у змінній `p5` `mouse_x`.
-
---- task ---
-
-Хороша ідея - оформити код для малювання персонажа у функцію.
-
-Визнач функцію `draw_player()` та створи позицію `player_y`, для фіксації позиції гравця `y`:
+Define a `draw_player` function. Inside, add an emoji and a pair of x, y coordinates to represent the player.
 
 --- code ---
 ---
-language: python
-filename: main.py - draw_player()
+language: python line_numbers: true line_number_start: 7
+line_highlights: 8-9
 ---
-
-def draw_player():    
-  player_y = int(height * 0.8) #Розташування в напрямку до нижньої частини екрана
+# Draw player function goes here
+def draw_player(): text('🤠', 200, 320)
 
 --- /code ---
-
-Додай до `draw()` код для виклику `draw_player()` на кожному кадрі.
-
---- code ---
----
-language: python
-filename: main.py - draw()
----
-
-def draw():    
-    safe = color(200, 100, 0) #Обраний тобою колір    
-    background(safe)    
-    draw_player()
-
---- /code ---
-
---- /task ---
-
-Далі треба додати код у функцію `draw_player()`, щоб намалювати твою фігуру. Також, може знадобитися додати код `setup()`.
-
---- task ---
-
-**Обирай:** Як виглядатиме твій персонаж? Це може бути:
-+ Зображення, які наведені у стартовому проєкті
-+ Емодзі 🎈 або текст
-+ Малюнок, виконаний за допомогою декількох фігур
-
---- collapse ---
----
-title: Використання стартового зображення
----
-
-Натисни на значок **manage images**.
-
-![Піктограма у верхньому правому куті області коду.](images/manage-images.png)
-
-Зображення, включені в стартовий проєкт, будуть відображені в списку `Image library`.
-
-![Список зображень в Image library.](images/starter-images.png)
-
-Запиши назву зображення, яке ти хочеш використати.
-
-Завантажуємо зображення у функцію `setup()`
-
---- code ---
----
-language: python
-filename: main.py - setup()
----
-
-def setup():   
-    size(400, 400)    
-    player = load_image('skiing.png') #Завантаж своє зображення
-
---- /code ---
-
-Зроби виклик `image()` та встанови її, як глобальну, у функції `draw_player()`.
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():    
-  player_y = int(height * 0.8) #Розташування в напрямку до нижньої частини екрана
-
-  global player
-
-  image(player, mouse_x, player_y, 30, 30)
-
---- /code ---
-
---- /collapse ---
-
---- collapse ---
----
-title: Використання символів емодзі
----
-
-Ти можеш використовувати символи емодзі у функції p5 `text()`, щоб зобразити свого персонажа у вигляді емодзі.
-
-Ось приклад:
-
---- code ---
----
-language: python
-filename: main.py - setup()
----
-
-def setup():    
-  size(400, 400)     
-  text_size(40) #Керування розміром емодзі     
-  text_align(CENTER, TOP) #Розташування навколо центру
-
---- /code ---
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():     
-  player_y = int(height * 0.8)    
-  text('🎈', mouse_x, player_y)
-
---- /code ---
-
---- /collapse ---
-
-[[[processing-python-text]]]
-
-[[[generic-theory-simple-colours]]]
-
-[[[processing-python-ellipse]]]
-
-[[[processing-python-rect]]]
-
-[[[processing-python-triangle]]]
-
-[[[processing-tint]]]
-
-[[[processing-stroke]]]
-
-**Tip:** Ти можеш використати декілька простих фігур в одній функції, щоб створити більш різноманітного персонажа.
-
---- collapse ---
----
-title: Малювання персонажа за допомогою декількох фігур
----
-
-![опис](images/face_player.png)
-
---- code ---
----
-language: python
-filename: main.py - draw_player()
----
-
-def draw_player():    
-  player_y = int(height * 0.8)    
-  noStroke()    
-  #Обличчя    
-  fill(0, 200, 100)    
-  ellipse(mouse_x, player_y, 60, 60)
-
-  #Очі    
-  fill(0, 100, 200)    
-  ellipse(mouse_x - 10, player_y - 10, 20, 20)    
-  ellipse(mouse_x + 10, player_y - 10, 20, 20)    
-  fill(0)    
-  ellipse(mouse_x - 10, player_y - 10, 10, 10)     
-  ellipse(mouse_x + 10, player_y - 10, 10, 10)     
-  fill(255)    
-  ellipse(mouse_x - 12, player_y - 12, 5, 5)    
-  ellipse(mouse_x + 12, player_y - 12, 5, 5)
-
---- /code ---
-
---- /collapse ---
 
 --- /task ---
 
 --- task ---
 
-**Тест:** Запусти свій код та переміщуй курсор миші, щоб керувати гравцем.
+Call the `draw_player` function so that the player is drawn on the screen.
 
-Чи рухається він так, як ти очікуєш?
+--- code ---
+---
+language: python line_numbers: true line_number_start: 21
+line_highlights: 26
+---
+
+def draw():  
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe) draw_player()
+
+--- /code ---
 
 --- /task ---
-
-**Налагодження:** Можливо, у твоєму проєкті знайдуться помилки, які потрібно буде виправити. Ось деякі поширені помилки.
 
 --- task ---
 
---- collapse ---
----
-title: Я не бачу персонажа
----
+**Test:** Run your code and you should see the emoji appear near the bottom of the screen.
 
-Спробуй перейти до повноекранного режиму. Також, перевір координати `x` та `y`, які були використані для малювання персонажа. Переконайся, що вони знаходяться всередині полотна, яке було створено за допомогою `size()`.
-
---- /collapse ---
-
---- collapse ---
----
-title: Зображення не завантажується
----
-
-Спочатку переконайся, що зображення знаходиться в `Image library`. Потім дуже уважно перевір назву файлу. Пам'ятай, що великі літери відрізняються від малих. Також важлива пунктуація.
-
---- /collapse ---
-
---- collapse ---
----
-title: Зображення має неправильний розмір
----
-
-Слід перевірити код, який визначає ширину та висоту зображення:
-
-```python
-image(image_file, x_coord, y_coord, width, height)
-```
-
---- /collapse ---
-
---- collapse ---
----
-title: Емодзі має неправильний розмір
----
-
-Якщо емодзі занадто великі або занадто маленькі, зміни введені значення у `text_size()`.
-
---- /collapse ---
+You can paste in a different emoji if you want to.
 
 --- /task ---
 
---- save ---
+[[[choose-an-emoji]]]
+
+--- task ---
+
+To make the player follow the mouse as it moves from side to side, change the player's x position to `mouse_x`.
+
+--- code ---
+---
+language: python line_numbers: true line_number_start: 7
+line_highlights: 9
+---
+# Draw player function goes here
+def draw_player(): text('🤠', mouse_x, 320)
+
+--- /code ---
+
+--- /task ---
+
+--- task ---
+
+Run your code and check that the player moves left and right when you move the mouse.
+
+
+--- /task ---

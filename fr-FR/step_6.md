@@ -8,16 +8,12 @@ Crée une variable pour stocker la couleur que l'emoji du joueur touche actuelle
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 8
+language: python line_numbers: true line_number_start: 8
 line_highlights: 9
 ---
- 
-def dessine_joueur():
-    joueur_sur = get(mouse_x, 320).hex
-    text('🤠', mouse_x, 320)
-  
+
+def draw_player(): player_on = get(mouse_x, 320).hex text('🤠', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---
@@ -28,19 +24,13 @@ Si le joueur touche la couleur « sur », dessine l'emoji du joueur. Si ce n�
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 8
+language: python line_numbers: true line_number_start: 8
 line_highlights: 10, 12-13
 ---
- 
-def dessine_joueur():
-    joueur_sur = get(mouse_x, 320).hex
-    if joueur_sur == sur.hex: 
-        text('🤠', mouse_x, 320)
-    else:  
-        text('💥', mouse_x, 320)
-  
+
+def draw_player(): player_on = get(mouse_x, 320).hex if player_on == safe.hex: text('🤠', mouse_x, 320) else:  
+text('💥', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---

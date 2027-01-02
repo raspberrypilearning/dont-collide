@@ -2,7 +2,7 @@
 
 --- task ---
 
-Open het [startproject](https://editor.raspberrypi.org/nl-NL/projects/dont-collide-starter){:target="_blank"}.
+Open het [startproject](https://editor.raspberrypi.org/en/projects/dont-collide-starter){:target="_blank"}.
 
 --- /task ---
 
@@ -14,18 +14,13 @@ In het spel is de speler veilig als hij de achtergrondkleur raakt.
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 20
+language: python line_numbers: true line_number_start: 20
 line_highlights: 22-24
 ---
- 
+
 def draw():   
-    # Zet hier code om bij elk frame uit te voeren
-    global veilig
-    veilig = Color(200, 100, 0) 
-    background(veilig) 
-  
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe)
+
 --- /code ---
 
 --- /task ---
@@ -44,15 +39,12 @@ Definieer een `teken_speler` functie. Voeg binnenin een emoji en een paar x- en 
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 7
+language: python line_numbers: true line_number_start: 7
 line_highlights: 8-9
 ---
-# De teken_speler functie komt hier
-def teken_speler():
-    text('🤠', 200, 320)
-  
+# Draw player function goes here
+def draw_player(): text('🤠', 200, 320)
+
 --- /code ---
 
 --- /task ---
@@ -63,19 +55,13 @@ Roep de functie `teken_speler` aan, zodat de speler op het scherm wordt getekend
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 21
+language: python line_numbers: true line_number_start: 21
 line_highlights: 26
 ---
 
 def draw():  
-    # Zet hier code om bij elk frame uit te voeren 
-    global veilig
-    veilig = Color(200, 100, 0) 
-    background(veilig)
-    teken_speler()
-  
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe) draw_player()
+
 --- /code ---
 
 --- /task ---
@@ -96,15 +82,12 @@ Om de speler de muis te laten volgen terwijl deze van links naar rechts beweegt,
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 7
+language: python line_numbers: true line_number_start: 7
 line_highlights: 9
 ---
-# De teken_speler functie komt hier
-def teken_speler():
-    text('🤠', mouse_x, 320)
-  
+# Draw player function goes here
+def draw_player(): text('🤠', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---

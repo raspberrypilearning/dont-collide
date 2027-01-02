@@ -30,7 +30,7 @@ if score >= 5000:
 elif vies > 1:
   print('Pousse plus fort !')
 
-else:
+else :
   print('Va à la base !')
 ```
 

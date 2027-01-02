@@ -2,7 +2,7 @@
 
 --- task ---
 
-Ouvre le [projet de démarrage](https://editor.raspberrypi.org/fr-FR/projects/dont-collide-starter){:target="_blank"}.
+Ouvre le [projet de démarrage](https://editor.raspberrypi.org/en/projects/dont-collide-starter){:target="_blank"}.
 
 --- /task ---
 
@@ -14,18 +14,13 @@ Dans le jeu, le joueur est en sécurité s'il touche la couleur d'arrière-plan.
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 20
+language: python line_numbers: true line_number_start: 20
 line_highlights: 22-24
 ---
- 
+
 def draw():   
-    # Mettre le code pour exécuter chaque image ici
-    global sur
-    sur = Color(200, 100, 0) 
-    background(sur) 
-  
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe)
+
 --- /code ---
 
 --- /task ---
@@ -40,19 +35,16 @@ La couleur est composée de trois nombres : la quantité de rouge, de vert et d
 
 --- task ---
 
-Définis une fonction `dessine_joueur`. À l'intérieur, ajoute un emoji et une paire de coordonnées x, y pour représenter le joueur.
+Définis une fonction `dessine_joueur` . À l'intérieur, ajoute un emoji et une paire de coordonnées x, y pour représenter le joueur.
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 7
+language: python line_numbers: true line_number_start: 7
 line_highlights: 8-9
 ---
-# La fonction de dessin du joueur se trouve ici
-def dessine_joueur():
-    text('🤠', 200, 320)
-  
+# Draw player function goes here
+def draw_player(): text('🤠', 200, 320)
+
 --- /code ---
 
 --- /task ---
@@ -63,19 +55,13 @@ Appelle la fonction `dessine_joueur` pour que le joueur soit dessiné à l'écra
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 21
+language: python line_numbers: true line_number_start: 21
 line_highlights: 26
 ---
 
 def draw():  
-    # Mettre le code pour exécuter chaque image ici 
-    global sur
-    sur = Color(200, 100, 0) 
-    background(sur)
-    dessine_joueur()
-  
+# Put code to run every frame here global safe safe = Color(200, 100, 0) background(safe) draw_player()
+
 --- /code ---
 
 --- /task ---
@@ -96,15 +82,12 @@ Pour que le joueur suive la souris lorsqu'elle se déplace d'un côté à l'autr
 
 --- code ---
 ---
-language: python
-line_numbers: true
-line_number_start: 7
+language: python line_numbers: true line_number_start: 7
 line_highlights: 9
 ---
-# La fonction de dessin du joueur se trouve ici
-def dessine_joueur():
-    text('🤠', mouse_x, 320)
-  
+# Draw player function goes here
+def draw_player(): text('🤠', mouse_x, 320)
+
 --- /code ---
 
 --- /task ---

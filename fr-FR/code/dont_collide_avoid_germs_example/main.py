@@ -72,15 +72,15 @@ def dessine_joueur():
     if mouse_x > width: # dépasse la droite de l'écran
         collision3 = sur.hex
 
-    # print(collision, collision2, collision3, collision4)
+    #print(collision, collision2, collision3, collision4)
 
     if (
-        collision == sur.hex
+        collision = sur.hex
         and collision2 == sur.hex
         and collision3 == sur.hex
         and collision4 == sur.hex
     ):
-        joueur_sur()
+        joueur_sur() 
         score += niveau
     else: # Collision
         joueur_ecrase()
@@ -122,7 +122,7 @@ def draw():
         fill(145, 134, 126)
         text("Score: " + str(score), width / 2, 20)
         dessine_obstacles()
-        dessine_joueur()
+        dessine_joueur() 
 
 
 # Garde ceci pour exécuter ton code
